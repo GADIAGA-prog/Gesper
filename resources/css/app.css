@@ -1,0 +1,316 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .gesper-page {
+        @apply min-h-screen bg-slate-100 text-slate-900;
+        background-image:
+            radial-gradient(circle at top left, rgba(148, 163, 184, 0.16), transparent 24rem),
+            linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+    }
+
+    .gesper-app-header {
+        @apply h-14 border-b border-slate-200 bg-white/90 backdrop-blur;
+        box-shadow: 0 10px 30px -22px rgba(15, 23, 42, 0.35);
+    }
+
+    .gesper-shell {
+        height: calc(100vh - 3.5rem);
+        overflow: hidden;
+    }
+
+    .gesper-sidebar {
+        @apply border-r border-slate-200 text-slate-100;
+        background:
+            linear-gradient(180deg, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0) 18%),
+            linear-gradient(180deg, #1e3a5f 0%, #243b53 48%, #2d4a63 100%);
+        box-shadow: 14px 0 40px -28px rgba(15, 23, 42, 0.75);
+        overflow: hidden;
+    }
+
+    .gesper-sidebar .border-slate-700 {
+        border-color: rgb(71 103 136 / 0.55);
+    }
+
+    .gesper-sidebar .text-slate-200 {
+        color: rgb(241 245 249 / 1);
+    }
+
+    .gesper-sidebar .text-slate-400,
+    .gesper-sidebar .text-slate-500 {
+        color: rgb(191 219 254 / 0.72);
+    }
+
+    .gesper-sidebar .bg-slate-800 {
+        background-color: rgb(255 255 255 / 0.12);
+        color: rgb(255 255 255 / 1);
+    }
+
+    .gesper-sidebar a:hover,
+    .gesper-sidebar button:hover {
+        background-color: rgb(255 255 255 / 0.12);
+        color: rgb(255 255 255 / 1);
+    }
+
+    .gesper-sidebar-module + .gesper-sidebar-module {
+        padding-top: 1.25rem;
+        border-top: 1px solid rgb(71 103 136 / 0.4);
+    }
+
+    .gesper-sidebar-group + .gesper-sidebar-group {
+        padding-top: 0.75rem;
+        border-top: 1px solid rgb(71 103 136 / 0.32);
+    }
+
+    .gesper-sidebar-brand {
+        @apply rounded-2xl border border-white/5 bg-white/5 p-5;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .gesper-sidebar-link {
+        @apply block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 transition;
+    }
+
+    .gesper-sidebar-link:hover {
+        background-color: rgb(255 255 255 / 0.12);
+        color: rgb(255 255 255 / 1);
+    }
+
+    .gesper-sidebar-link-active {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(219, 234, 254, 0.92));
+        color: rgb(15 23 42 / 1);
+        box-shadow: 0 10px 18px -14px rgba(15, 23, 42, 0.9);
+    }
+
+    .gesper-sidebar-toggle {
+        @apply w-full rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 transition;
+    }
+
+    .gesper-sidebar-toggle:hover {
+        background-color: rgb(255 255 255 / 0.12);
+        color: rgb(255 255 255 / 1);
+    }
+
+    .gesper-topbar {
+        @apply h-16 border-b border-slate-200 bg-white/80 px-8 backdrop-blur;
+    }
+
+    .gesper-topbar-title {
+        @apply text-lg font-semibold text-slate-900;
+    }
+
+    .gesper-content {
+        @apply p-8 lg:p-10;
+    }
+
+    .gesper-content-index {
+        @apply px-6 py-6 lg:px-8 lg:py-8;
+    }
+
+    .gesper-card {
+        @apply rounded-3xl border border-slate-200 bg-white shadow-sm;
+        box-shadow: 0 18px 40px -34px rgba(15, 23, 42, 0.45);
+    }
+
+    .gesper-card-muted {
+        @apply rounded-2xl border border-slate-200 bg-slate-50;
+    }
+
+    .gesper-btn-add {
+        @apply inline-flex items-center rounded-xl bg-emerald-600 px-5 py-3 font-medium text-white transition hover:bg-emerald-700;
+        box-shadow: 0 14px 24px -18px rgba(5, 150, 105, 0.8);
+    }
+
+    .gesper-btn-export {
+        @apply inline-flex items-center rounded-xl bg-slate-900 px-5 py-3 font-medium text-white transition hover:bg-slate-800;
+    }
+
+    .gesper-btn-import {
+        @apply inline-flex items-center rounded-xl bg-blue-600 px-5 py-3 font-medium text-white transition hover:bg-blue-700;
+        box-shadow: 0 14px 24px -18px rgba(37, 99, 235, 0.8);
+    }
+
+    .gesper-btn-secondary {
+        @apply inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-3 font-medium text-slate-700 transition hover:bg-slate-50;
+    }
+
+    .gesper-btn-save {
+        @apply inline-flex items-center rounded-xl bg-blue-600 px-5 py-3 font-medium text-white transition hover:bg-blue-700;
+        box-shadow: 0 14px 24px -18px rgba(37, 99, 235, 0.8);
+    }
+
+    .gesper-btn-edit {
+        @apply inline-flex items-center rounded-xl bg-amber-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-amber-600;
+    }
+
+    .gesper-btn-delete {
+        @apply inline-flex items-center rounded-xl bg-rose-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-rose-700;
+    }
+
+    .gesper-input {
+        @apply h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100;
+    }
+
+    .gesper-select {
+        @apply h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100;
+    }
+
+    .gesper-select-native {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .gesper-enhanced-select {
+        position: relative;
+        width: 100%;
+    }
+
+    .gesper-enhanced-select-panel {
+        @apply absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl;
+        box-shadow: 0 24px 60px -32px rgba(15, 23, 42, 0.45);
+    }
+
+    .gesper-enhanced-select-search {
+        @apply w-full border-0 border-b border-slate-200 px-4 py-3 text-sm text-slate-900 outline-none ring-0 placeholder:text-slate-400 focus:border-slate-200 focus:ring-0;
+    }
+
+    .gesper-enhanced-select-list {
+        @apply max-h-64 overflow-y-auto py-2;
+    }
+
+    .gesper-enhanced-select-option {
+        @apply flex cursor-pointer items-center justify-between px-4 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50;
+    }
+
+    .gesper-enhanced-select-option.is-active {
+        @apply bg-blue-50 text-blue-700;
+    }
+
+    .gesper-enhanced-select-option.is-selected {
+        @apply font-semibold text-slate-900;
+    }
+
+    .gesper-enhanced-select-empty {
+        @apply px-4 py-3 text-sm text-slate-400;
+    }
+
+    .gesper-checkbox {
+        @apply h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500;
+    }
+
+    .gesper-label {
+        @apply mb-2 block text-sm font-medium text-slate-800;
+    }
+
+    .gesper-title {
+        @apply mb-8 text-4xl font-bold text-slate-900;
+    }
+
+    .gesper-table-wrapper {
+        @apply overflow-x-auto overflow-y-auto rounded-3xl border border-slate-200 bg-white shadow-sm;
+        max-height: 500px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .gesper-table {
+        @apply min-w-full border-separate border-spacing-0;
+        width: max-content;
+    }
+
+    .gesper-table thead th {
+        @apply sticky top-0 z-10 bg-slate-100 px-4 py-4 text-left font-bold text-slate-700;
+    }
+
+    .gesper-table tbody td {
+        @apply border-t border-slate-100 bg-white px-4 py-4 align-middle text-slate-800;
+    }
+
+    .gesper-file-input {
+        @apply block h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900;
+    }
+
+    .gesper-alert-success {
+        @apply mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800;
+    }
+
+    .gesper-alert-error {
+        @apply mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-rose-800;
+    }
+
+    .gesper-link-back {
+        @apply inline-flex items-center text-sm text-slate-600 transition hover:text-slate-900;
+    }
+
+    .gesper-floating-panel-active {
+        position: fixed;
+        inset: 1.5rem;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 1.75rem;
+        border: 1px solid rgb(226 232 240 / 1);
+        background: rgb(255 255 255 / 1);
+        padding: 1.5rem;
+        box-shadow: 0 28px 80px -36px rgba(15, 23, 42, 0.65);
+    }
+
+    .gesper-floating-panel-active .gesper-expand-table {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    .gesper-floating-panel-active .gesper-expand-table-scroll {
+        height: 100%;
+    }
+
+    .mx-auto.max-w-6xl.space-y-6 {
+        max-width: 70rem;
+    }
+
+    .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 > section {
+        @apply rounded-2xl border border-slate-200 shadow-sm;
+    }
+
+    .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 > section:nth-of-type(1),
+    .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 > section:nth-of-type(4) {
+        @apply bg-slate-50;
+    }
+
+    .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 > section:nth-of-type(2),
+    .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 > section:nth-of-type(3) {
+        @apply bg-white;
+    }
+
+    @screen xl {
+        .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+        }
+
+        .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 > .gesper-alert-error,
+        .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 > div:last-child {
+            grid-column: 1 / -1;
+        }
+
+        .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 > section {
+            margin: 0;
+        }
+
+        .mx-auto.max-w-6xl.space-y-6 > form.space-y-6 > section > div.grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+
+
